@@ -70,6 +70,7 @@ points:
   wheat_hisar:      {lat: 29.1492, lon: 75.7217}
   wheat_meerut:     {lat: 28.9845, lon: 77.7064}
   wheat_indore:     {lat: 22.7196, lon: 75.8577}
+  onion_nashik:     {lat: 19.9975, lon: 73.7898}   # Lasalgaon/Nashik onion belt
 point_buffer_m: 5000
 
 # Boxes for coarse forecast data (S2S/seasonal at 1-1.5 deg) - region means over these boxes.

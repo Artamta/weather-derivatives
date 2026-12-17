@@ -1,5 +1,7 @@
 # Weather shocks → commodity prices → weather derivatives across the forecast horizon
 
+**New here? Start with [STORY.md](STORY.md): the project in 8 simple pictures.**
+
 Thesis project (India + global). Three linked questions:
 
 1. **Hazard → price:** how heat, drought/monsoon failure, unseasonal rain and fire move Indian (mandi/retail) and

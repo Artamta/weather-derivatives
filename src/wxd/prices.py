@@ -132,6 +132,66 @@ def omi(url: str | None = None) -> pd.DataFrame:
     return df[["pc1", "pc2", "amplitude", "phase"]]
 
 
+# --------------------------------------------------------------------------- WFP (HDX) India retail prices
+WFP_INDIA_CSV = ("https://data.humdata.org/dataset/dc663585-4b6f-46ae-a6d6-b2f3e4ea32b5/resource/"
+                 "3b1ff071-6b01-4998-aa62-2f3efb5d4888/download/wfp_food_prices_ind.csv")
+
+
+def wfp_india(url: str | None = None, commodities: list[str] | None = None, pricetype: str = "Retail") -> pd.DataFrame:
+    """WFP/HDX India food prices (monthly, ~170 markets, DCA source, no key): tidy market-level table."""
+    df = pd.read_csv(io.BytesIO(_get(url or WFP_INDIA_CSV, timeout=300)), low_memory=False)
+    df = df[~df["date"].astype(str).str.startswith("#")]
+    df["date"] = pd.to_datetime(df["date"]).dt.to_period("M").dt.start_time
+    df = df[df["pricetype"] == pricetype]
+    if commodities:
+        df = df[df["commodity"].isin(commodities)]
+    df["price"] = pd.to_numeric(df["price"], errors="coerce")
+    keep = ["date", "admin1", "market", "latitude", "longitude", "commodity", "unit", "price"]
+    return df[keep].dropna(subset=["price"]).reset_index(drop=True)
+
+
+def chain_index(df: pd.DataFrame, value: str = "price", by: str = "commodity", unit: str = "market",
+                level_period: tuple[str, str] = ("2018-01-01", "2019-12-31"), trim: float = 0.1,
+                min_markets: int = 3, max_gap: int = 6, level_stat: str = "median") -> pd.DataFrame:
+    """National series robust to markets entering/leaving.
+
+    Each month's step = trimmed mean (not median: retail prices are sticky, so the median change is often
+    exactly 0) of each market's log change since its last observation (bridging gaps up to `max_gap` months,
+    so a month missing everywhere does not lose the change across it). Steps are cumulated and scaled to the
+    cross-market median level in `level_period`. Months with < `min_markets` observations are NaN.
+    """
+    from scipy.stats import trim_mean
+
+    out = []
+    for com, g in df.groupby(by):
+        w = g.pivot_table(index="date", columns=unit, values=value, aggfunc="mean").sort_index()
+        w = w.reindex(pd.date_range(w.index.min(), w.index.max(), freq="MS"))
+        lw = np.log(w)
+        dlog = (lw - lw.ffill(limit=max_gap).shift(1)).clip(-1.5, 1.5)   # change since last observation
+        n = dlog.notna().sum(axis=1)
+        step = dlog.apply(lambda r: trim_mean(r.dropna(), trim) if r.notna().sum() >= min_markets else np.nan,
+                          axis=1)
+        lvl = np.exp(step.fillna(0.0).cumsum())
+        lvl[((w.notna().sum(axis=1) < min_markets) | (n < min_markets)).values] = np.nan
+        ref = getattr(w.loc[level_period[0]:level_period[1]], level_stat)(axis=1).mean()
+        scale = ref / lvl.loc[level_period[0]:level_period[1]].mean()
+        out.append(pd.DataFrame({"date": lvl.index, by: com, value: lvl.values * scale,
+                                 "n_markets": w.notna().sum(axis=1).values, "n_changes": n.values}))
+    return pd.concat(out, ignore_index=True)
+
+
+def wfp_national(market_df: pd.DataFrame, zone_switch: str = "2023-08-01") -> pd.DataFrame:
+    """National monthly retail series from WFP India: city chain index (mean-level) until the month before
+    `zone_switch`; from then on WFP publishes only five zonal averages, whose plain mean is used.
+    Column `source` marks the regime so plots can show the break."""
+    cities = market_df[~market_df["market"].str.endswith("Zone") & (market_df["date"] < zone_switch)]
+    zones = market_df[market_df["market"].str.endswith("Zone") & (market_df["date"] >= zone_switch)]
+    a = chain_index(cities, level_stat="mean").assign(source="cities")
+    b = (zones.groupby(["date", "commodity"])["price"].agg(["mean", "size"]).reset_index()
+         .rename(columns={"mean": "price", "size": "n_markets"}).assign(source="5 zones"))
+    return pd.concat([a, b], ignore_index=True).sort_values(["commodity", "date"]).reset_index(drop=True)
+
+
 # --------------------------------------------------------------------------- CEDA (Ashoka) loaders
 _ALIASES = {
     "date": ["date", "arrival_date", "price_date", "reported_date", "t"],
