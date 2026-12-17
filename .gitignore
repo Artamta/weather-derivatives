@@ -1,0 +1,11 @@
+data/
+*.nc
+*.nc4
+*.grib
+*.grib2
+*.zarr/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.cdsapirc

@@ -1,0 +1,52 @@
+# Price series. Everything here is small (daily/monthly tables) and safe to keep locally.
+
+global_futures:          # yfinance continuous front-month tickers (expect jumps at contract rolls)
+  wheat_cbot: ZW=F       # not listed on Yahoo's commodities page as of Dec 2026 - test it; KE=F as fallback
+  wheat_kc: KE=F
+  corn: ZC=F
+  soybeans: ZS=F
+  soy_oil: ZL=F
+  rough_rice: ZR=F
+  sugar_11: SB=F
+  cotton_2: CT=F
+  coffee: KC=F
+  natural_gas: NG=F
+  brent: BZ=F
+
+pink_sheet:              # World Bank CMO monthly; matched by case-insensitive substring of the column header
+  url_landing: https://www.worldbank.org/en/research/commodity-markets
+  url_xlsx: https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx
+  series:
+    wheat_us_hrw: "Wheat, US HRW"
+    rice_thai_5: "Rice, Thai 5%"
+    maize: "Maize"
+    soybeans: "Soybeans"
+    soybean_oil: "Soybean oil"
+    palm_oil: "Palm oil"
+    sugar_world: "Sugar, world"
+    cotton_a: "Cotton, A Index"
+    urea: "Urea"
+
+fao_ffpi_csv: https://www.fao.org/media/docs/worldfoodsituationlibraries/wfs-library/food_price_indices_data.csv?download=true
+imf_pcps_xlsx: https://www.imf.org/-/media/files/research/commodityprices/monthly/external-data.xlsx
+
+india:
+  ceda_agmarknet:        # agmarknet.ceda.ashoka.edu.in - daily mandi prices from ~2000 (check end year)
+    portal: https://agmarknet.ceda.ashoka.edu.in
+    api: https://api.ceda.ashoka.edu.in
+    commodities: [Onion, Tomato, Potato, Wheat, Rice, Soyabean, "Bengal Gram(Gram)(Whole)", "Arhar (Tur/Red Gram)(Whole)", Cotton, Paddy(Dhan)(Common)]
+  ceda_dca:              # dca.ceda.ashoka.edu.in - DCA Price Monitoring Cell retail/wholesale, 22 essentials
+    portal: https://dca.ceda.ashoka.edu.in
+    commodities: [Rice, Wheat, Atta (Wheat), Tur/Arhar Dal, Gram Dal, Sugar, Palm Oil (Packed), Onion, Tomato, Potato]
+  ncdex_active: [Guar Seed, Jeera, Turmeric, Castor Seed, Cotton Seed Oilcake]
+  ncdex_suspended_since_2021: [Soybean, Chana, Wheat, Paddy, Crude Palm Oil, Moong, Rapeseed-Mustard]   # SEBI suspension to 31 Mar 2027
+
+power:
+  grid_india_daily: https://robbieandrew.github.io/india    # parsed Grid-India daily reports, 2013->
+  iex_dam: https://www.iexindia.com/market-data/day-ahead-market/market-snapshot
+
+climate_indices:
+  oni: https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt
+  roni: https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt     # NOAA official ENSO index since 2026-02-01
+  dmi: https://psl.noaa.gov/gcos_wgsp/Timeseries/Data/dmi.had.long.data
+  omi: https://psl.noaa.gov/mjo/mjoindex/omi.1x.txt

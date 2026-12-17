@@ -1,0 +1,9 @@
+# cloud-only extras (install in Colab, not on the laptop)
+-r requirements.txt
+earthengine-api
+icechunk
+zarr>=3
+gcsfs
+s3fs
+imdlib
+cdsapi

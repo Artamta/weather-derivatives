@@ -1,0 +1,47 @@
+# Anchor weather-derivative contracts. `strike: pXX` means the XX-th percentile of the detrended
+# historical index distribution (set in notebooks/06_contract_pricing); a number is an absolute strike.
+
+rainmumbai_replica:
+  description: >
+    Replica of NCDEX RAINMUMBAI (launched May 2026): cumulative JJAS rainfall deviation from the
+    1991-2020 long-period average at IMD Santacruz/Colaba, Rs 50 per mm per lot, cash settled.
+    VERIFY the official term sheet (expiry months, settlement source, lot size) before final results.
+  variable: precip_mm
+  location: [mumbai_santacruz, mumbai_colaba]   # average of the two points
+  period: {start: "06-01", end: "09-30"}
+  index: cumulative_deviation_from_lpa
+  lpa_years: [1991, 2020]
+  instrument: swap          # linear payoff: tick * (index - strike)
+  strike: 0
+  tick: 50                  # Rs per mm per lot
+  monthly_expiries: [06-30, 07-31, 08-31, 09-30]   # cumulative-to-date settlements (to verify)
+
+wheat_heat_call:
+  description: >
+    Pays when the grain-filling period is hot: wheat-area-weighted count of days with Tmax above
+    35 C over 1 Mar - 15 Apr in the NW/central wheat belt (the March 2022 heatwave case).
+  variable: tmax_c
+  region: wheat
+  period: {start: "03-01", end: "04-15"}
+  index: exceedance_days
+  threshold: 35.0
+  alt_index: {index: degree_days_above, threshold: 34.0}
+  instrument: call
+  strike: p70
+  tick: 1.0                 # payout units per index point (scale to notional later)
+  cap: null
+
+delhi_cdd:
+  description: >
+    Cooling-degree-day contract for Delhi (the CME HDD/CDD analogue), checked against Grid-India
+    northern-region peak demand and IEX day-ahead prices.
+  variable: tmean_c
+  location: [delhi_safdarjung]
+  period: {start: "05-01", end: "06-30"}
+  index: cdd
+  base_temp: 24.0
+  base_sensitivity: [22.0, 26.0]
+  instrument: call
+  strike: p50
+  tick: 1.0
+  cap: null

@@ -1,0 +1,82 @@
+# Regions used throughout the project.
+# Boundaries come from GEE `FAO/GAUL/2015/level2` (fields ADM0_NAME, ADM1_NAME, ADM2_NAME, ADM2_CODE).
+# GAUL 2015 uses some older names (e.g. Orissa, Uttaranchal) and predates Telangana and many new districts:
+# run `wxd.gee.list_admin1()` once and fix `gaul_aliases` if a state name does not match.
+
+boundaries:
+  collection: FAO/GAUL/2015/level2
+  country: India
+  admin1_field: ADM1_NAME
+  admin2_field: ADM2_NAME
+  code_field: ADM2_CODE
+
+gaul_aliases:            # name used in this project -> name used in GAUL 2015
+  Odisha: Orissa
+  Uttarakhand: Uttaranchal
+  Delhi: Delhi
+
+bbox_india: {lat_min: 6.0, lat_max: 38.0, lon_min: 68.0, lon_max: 98.0}
+
+# States extracted at DAILY district resolution (everything else gets monthly only, to keep files small).
+daily_states:
+  - Punjab
+  - Haryana
+  - Uttar Pradesh
+  - Madhya Pradesh
+  - Rajasthan
+  - Bihar
+  - Gujarat
+  - Maharashtra
+  - Karnataka
+  - Andhra Pradesh
+  - Delhi
+
+# Crop/commodity production regions. Weights are computed from ICRISAT District Level Database crop
+# area (see notebooks/03_prices) - `weights: icrisat_area` - with equal weights as a fallback.
+crop_regions:
+  wheat:
+    states: [Uttar Pradesh, Madhya Pradesh, Punjab, Haryana, Rajasthan, Bihar, Gujarat]
+    weights: icrisat_area
+    icrisat_crop: WHEAT
+  rice_kharif:
+    states: [West Bengal, Uttar Pradesh, Punjab, Andhra Pradesh, Odisha, Chhattisgarh, Bihar, Tamil Nadu]
+    weights: icrisat_area
+    icrisat_crop: RICE
+  soybean:
+    states: [Madhya Pradesh, Maharashtra, Rajasthan]
+    weights: icrisat_area
+    icrisat_crop: SOYABEAN
+  onion:
+    states: [Maharashtra, Karnataka, Madhya Pradesh, Gujarat]
+    key_districts: {Maharashtra: [Nashik, Pune, Ahmadnagar, Solapur]}
+    weights: equal
+  tomato:
+    states: [Karnataka, Andhra Pradesh, Maharashtra, Madhya Pradesh, Odisha, Gujarat]
+    key_districts: {Karnataka: [Kolar, Chikkaballapura], Andhra Pradesh: [Chittoor]}
+    weights: equal
+  sugarcane:
+    states: [Uttar Pradesh, Maharashtra, Karnataka]
+    weights: icrisat_area
+    icrisat_crop: SUGARCANE
+
+# Station points for station-settled contracts (coordinates approximate; buffer used for gridded sampling).
+points:
+  mumbai_santacruz: {lat: 19.0896, lon: 72.8656}
+  mumbai_colaba:    {lat: 18.9067, lon: 72.8147}
+  delhi_safdarjung: {lat: 28.5844, lon: 77.2058}
+  delhi_palam:      {lat: 28.5665, lon: 77.1031}
+  # interim wheat-belt proxies until GEE crop-weighted district means exist
+  wheat_ludhiana:   {lat: 30.9010, lon: 75.8573}
+  wheat_hisar:      {lat: 29.1492, lon: 75.7217}
+  wheat_meerut:     {lat: 28.9845, lon: 77.7064}
+  wheat_indore:     {lat: 22.7196, lon: 75.8577}
+point_buffer_m: 5000
+
+# Boxes for coarse forecast data (S2S/seasonal at 1-1.5 deg) - region means over these boxes.
+forecast_boxes:
+  mumbai:      {lat_min: 18.5, lat_max: 19.5, lon_min: 72.5, lon_max: 73.5}
+  delhi_ncr:   {lat_min: 28.0, lat_max: 29.0, lon_min: 76.5, lon_max: 77.75}
+  wheat_nw:    {lat_min: 26.0, lat_max: 32.0, lon_min: 73.5, lon_max: 80.0}   # Punjab-Haryana-west UP
+  wheat_central: {lat_min: 22.0, lat_max: 26.0, lon_min: 75.0, lon_max: 81.0} # MP wheat
+  nashik_onion: {lat_min: 19.0, lat_max: 20.5, lon_min: 73.5, lon_max: 75.0}
+  all_india:   {lat_min: 8.0, lat_max: 35.0, lon_min: 68.0, lon_max: 97.0}

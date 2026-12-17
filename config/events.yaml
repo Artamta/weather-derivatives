@@ -1,0 +1,190 @@
+# Event catalogue for event studies.
+# kind: weather | fire | cyclone | policy
+# verify: true  -> date/figure recalled or from a single secondary source; confirm against IMD/PIB/DGFT before citing.
+# Dates are ISO; `end` may equal `start` for one-day policy events.
+
+events:
+  # ---------------- Weather: monsoon deficits / droughts ----------------
+  - id: monsoon_drought_2002
+    kind: weather
+    hazard: drought
+    start: 2002-06-01
+    end: 2002-09-30
+    region: all_india
+    commodities: [rice, pulses, soybean, sugar]
+    note: All-India JJAS rainfall ~19% below LPA; July 2002 exceptionally dry.
+    verify: true
+  - id: monsoon_drought_2009
+    kind: weather
+    hazard: drought
+    start: 2009-06-01
+    end: 2009-09-30
+    region: all_india
+    commodities: [rice, sugar, pulses]
+    note: JJAS ~22% below LPA (78% of LPA); sugar became a net import story in 2009-10.
+    verify: true
+  - id: monsoon_drought_2014
+    kind: weather
+    hazard: drought
+    start: 2014-06-01
+    end: 2014-09-30
+    region: all_india
+    commodities: [pulses, soybean]
+    note: JJAS ~12% below LPA.
+    verify: true
+  - id: monsoon_drought_2015
+    kind: weather
+    hazard: drought
+    start: 2015-06-01
+    end: 2015-09-30
+    region: all_india
+    commodities: [pulses, soybean, onion]
+    note: Back-to-back El Nino drought, JJAS ~14% below LPA; tur dal price spike 2015-16.
+    verify: true
+  - id: monsoon_deficit_2023
+    kind: weather
+    hazard: drought
+    start: 2023-06-01
+    end: 2023-09-30
+    region: all_india
+    commodities: [rice, sugar, pulses]
+    note: El Nino year, JJAS ~6% below LPA; August 2023 driest August since 1901 (~36% deficit).
+    verify: true
+
+  # ---------------- Weather: heat ----------------
+  - id: heatwave_may_2015
+    kind: weather
+    hazard: heat
+    start: 2015-05-18
+    end: 2015-06-01
+    region: [Andhra Pradesh, Telangana]
+    commodities: [power]
+    note: Deadly pre-monsoon heatwave (thousands of deaths).
+    verify: true
+  - id: heatwave_mar_apr_2022
+    kind: weather
+    hazard: heat
+    start: 2022-03-11
+    end: 2022-04-30
+    region: wheat
+    commodities: [wheat]
+    note: Hottest March in 122 years; wheat estimate cut (~110 -> ~105 Mt official, USDA ~99 Mt); northern yield losses 10-35%.
+    verify: false
+  - id: heatwave_may_jun_2024
+    kind: weather
+    hazard: heat
+    start: 2024-05-15
+    end: 2024-06-20
+    region: [Delhi, Uttar Pradesh, Rajasthan, Haryana, Punjab]
+    commodities: [onion, potato, tomato, power]
+    note: Prolonged north-India heatwave; Kotz et al. (2025) report onion +89% and potato +81% y/y.
+    verify: true
+
+  # ---------------- Weather: unseasonal / excess rain ----------------
+  - id: unseasonal_rain_oct_nov_2019
+    kind: weather
+    hazard: excess_rain
+    start: 2019-10-01
+    end: 2019-11-06
+    region: [Maharashtra, Karnataka]
+    commodities: [onion]
+    note: Maharashtra rain ~1.5x normal 1 Oct - 6 Nov; onion reached Rs 90-100+/kg retail.
+    verify: false
+  - id: tomato_shock_jun_jul_2023
+    kind: weather
+    hazard: heat_then_excess_rain
+    start: 2023-06-01
+    end: 2023-07-31
+    region: [Karnataka, Andhra Pradesh, Maharashtra, Himachal Pradesh]
+    commodities: [tomato]
+    note: Heat-hit crop then heavy July rain/floods; tomato Rs 150-200+/kg; NAFED/NCCF subsidised sales from mid-July.
+    verify: false
+
+  # ---------------- Fire ----------------
+  - id: stubble_burning_season
+    kind: fire
+    hazard: fire
+    recurring: {start: "10-01", end: "11-30"}
+    region: [Punjab, Haryana]
+    commodities: [rice_kharif, wheat]
+    note: Paddy-residue burning; FIRMS counts track paddy harvest timing and next wheat sowing window.
+    verify: false
+  - id: uttarakhand_forest_fires_2024
+    kind: fire
+    hazard: fire
+    start: 2024-04-01
+    end: 2024-05-31
+    region: [Uttarakhand]
+    commodities: []
+    note: Severe pre-monsoon forest-fire season (dryness/heat proxy).
+    verify: true
+  - id: indonesia_fires_2015
+    kind: fire
+    hazard: fire_drought
+    start: 2015-08-01
+    end: 2015-10-31
+    region: indonesia
+    commodities: [palm_oil]
+    note: El Nino haze crisis; transmission to palm oil (India's main edible-oil import).
+    verify: true
+  - id: indonesia_fires_2019
+    kind: fire
+    hazard: fire_drought
+    start: 2019-08-01
+    end: 2019-10-31
+    region: indonesia
+    commodities: [palm_oil]
+    verify: true
+  - id: brazil_drought_fires_2024
+    kind: fire
+    hazard: fire_drought
+    start: 2024-08-01
+    end: 2024-09-30
+    region: brazil
+    commodities: [sugar, coffee]
+    verify: true
+
+  # ---------------- Cyclones (landfall dates) ----------------
+  - id: cyclone_fani_2019
+    kind: cyclone
+    start: 2019-05-03
+    end: 2019-05-03
+    region: [Odisha]
+    commodities: [power]
+    verify: true
+  - id: cyclone_amphan_2020
+    kind: cyclone
+    start: 2020-05-20
+    end: 2020-05-20
+    region: [West Bengal, Odisha]
+    commodities: [rice_kharif]
+    verify: true
+  - id: cyclone_biparjoy_2023
+    kind: cyclone
+    start: 2023-06-15
+    end: 2023-06-15
+    region: [Gujarat]
+    commodities: []
+    verify: true
+
+  # ---------------- Policy (transmission channel) ----------------
+  - {id: onion_mep_2019, kind: policy, start: 2019-09-13, end: 2019-09-13, commodities: [onion], note: "Onion MEP USD 850/t", verify: false}
+  - {id: onion_export_ban_2019, kind: policy, start: 2019-09-29, end: 2019-09-29, commodities: [onion], note: "Onion export ban + trader stock limits", verify: false}
+  - {id: onion_import_order_2019, kind: policy, start: 2019-11-09, end: 2019-11-09, commodities: [onion], note: "MMTC told to import 1 lakh t", verify: false}
+  - {id: wheat_export_ban_2022, kind: policy, start: 2022-05-13, end: 2022-05-13, commodities: [wheat], note: "Wheat export ban", verify: false}
+  - {id: sugar_export_cap_2022, kind: policy, start: 2022-06-01, end: 2022-06-01, commodities: [sugar], note: "Sugar exports restricted (notified 24 May)", verify: false}
+  - {id: rice_broken_ban_2022, kind: policy, start: 2022-09-08, end: 2022-09-08, commodities: [rice], note: "Broken rice ban + 20% duty on non-basmati", verify: false}
+  - {id: tur_urad_stock_limits_2023, kind: policy, start: 2023-06-02, end: 2023-06-02, commodities: [pulses], verify: false}
+  - {id: wheat_stock_limits_2023, kind: policy, start: 2023-06-12, end: 2023-06-12, commodities: [wheat], verify: false}
+  - {id: rice_nonbasmati_ban_2023, kind: policy, start: 2023-07-20, end: 2023-07-20, commodities: [rice], note: "Non-basmati white rice export ban", verify: false}
+  - {id: onion_duty_40_2023, kind: policy, start: 2023-08-19, end: 2023-08-19, commodities: [onion], note: "40% onion export duty", verify: true}
+  - {id: rice_parboiled_duty_2023, kind: policy, start: 2023-08-25, end: 2023-08-25, commodities: [rice], note: "20% duty on parboiled rice", verify: false}
+  - {id: onion_mep_2023, kind: policy, start: 2023-10-28, end: 2023-10-28, commodities: [onion], note: "Onion MEP USD 800/t", verify: true}
+  - {id: onion_export_ban_2023, kind: policy, start: 2023-12-08, end: 2023-12-08, commodities: [onion], note: "Onion export ban (extended Mar 2024)", verify: false}
+  - {id: onion_ban_lifted_2024, kind: policy, start: 2024-05-04, end: 2024-05-04, commodities: [onion], note: "Ban lifted with MEP USD 550 + 40% duty", verify: false}
+  - {id: onion_mep_removed_2024, kind: policy, start: 2024-09-13, end: 2024-09-13, commodities: [onion, rice], note: "Onion MEP removed, duty cut to 20%; basmati MEP removed", verify: false}
+  - {id: rice_ban_lifted_2024, kind: policy, start: 2024-09-28, end: 2024-09-28, commodities: [rice], note: "Non-basmati white rice ban lifted (MEP USD 490)", verify: false}
+  - {id: rice_broken_ban_lifted_2025, kind: policy, start: 2025-03-07, end: 2025-03-07, commodities: [rice], verify: false}
+  - {id: onion_duty_withdrawn_2025, kind: policy, start: 2025-04-01, end: 2025-04-01, commodities: [onion], verify: false}
+  - {id: wheat_export_ban_lifted_2026, kind: policy, start: 2026-08-24, end: 2026-08-24, commodities: [wheat], note: "Wheat and products export ban lifted after partial quotas", verify: false}
+  - {id: rainmumbai_launch_2026, kind: policy, start: 2026-05-29, end: 2026-05-29, commodities: [weather], note: "NCDEX RAINMUMBAI trading starts (~29 May 2026)", verify: true}
