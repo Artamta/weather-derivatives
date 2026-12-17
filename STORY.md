@@ -1,4 +1,4 @@
-# The project in 8 pictures
+# The project in pictures
 
 Plain-language guide to what this thesis is about. Each picture makes one point.
 (Numbers come from WFP/UN retail prices for 170 Indian cities, World Bank and Chicago futures prices, NOAA's El Niño
@@ -76,6 +76,62 @@ India's first exchange-traded weather contract (NCDEX RAINMUMBAI, May 2026) pays
 is above or below normal. A typical year swings by about ±₹19,000 per lot. But satellite-model data (ERA5) recorded
 only ~70 mm on 26 July 2005, when the Mumbai station measured ~944 mm, so a real contract must use **IMD station
 data**.
+
+---
+
+## Part 4 · Correlations: how strongly does weather move prices and electricity?
+
+**Reading r:** 0 = no link, 1 = move perfectly together. We use a *rank* correlation, so one extreme year
+cannot create a link on its own, and we always compare the same season across years (so "summer is hot" and
+"tomatoes are dear in July" don't fake a link).
+
+### 9. Everyday food prices, 2012–2026
+![food prices](figures/09_1_food_prices.png)
+
+Onion and tomato spike again and again; potato a bit less; atta rises slowly (~5% a year) with no spikes.
+
+### 10. When in the year do prices rise?
+![seasons](figures/09_2_price_seasons.png)
+
+Onion is usually dearest in **Oct–Nov**, tomato in **July**, potato in **November**. Atta has no season,
+because grain is stored and the government holds buffer stocks.
+
+### 11. Which prices swing the most?
+![swings](figures/09_3_price_swings.png)
+
+A typical month moves tomato prices by **~14%**, onion ~8%, potato ~7%, but rice only ~0.4%. Vegetables can't
+be stored, so any weather hit shows in their price at once.
+
+### 12. Heat → electricity
+![heat electricity](figures/09_4_heat_electricity.png)
+
+Each dot is one hot-season day in North India. Above 35 °C, **every extra 1 °C adds ~3.3% to electricity use**
+(~46 GWh a day). Correlation r = 0.64, a strong link. This is exactly what a temperature (CDD) contract hedges.
+
+### 13. Summer 2024, day by day
+![summer 2024](figures/09_5_summer_2024.png)
+
+Demand climbed with the May–June heatwave. It stayed high in the humid monsoon (fans, AC, paddy pumps), so heat
+alone doesn't explain July. Humidity is a variable to add.
+
+### 14. Onion: rain at harvest vs price jump (one dot = one year)
+![onion scatter](figures/09_6_onion_rain_scatter.png)
+
+Wetter Octobers–Novembers in Nashik → bigger onion price rises by December. **r = 0.52 over 26 years, a strong
+link**, and still r = 0.46 if the extreme year 2019 is removed.
+
+### 15. Tomato: spring heat vs July price jump
+![tomato scatter](figures/09_7_tomato_heat_scatter.png)
+
+Hotter springs in the Kolar/Madanapalle tomato belt tend to mean bigger July price jumps (r = 0.48), but with only
+13 years of data this is a *possible* link, not proven. 2023 also had non-weather causes.
+
+### 16. Scoreboard
+![scoreboard](figures/09_8_correlation_scoreboard.png)
+
+**Strong:** heat → electricity, harvest rain → onion. **Possible:** spring heat → tomato, spring heat → atta.
+**No clear link:** monsoon rain → onion, rain → tomato, heat → potato, heat → wheat grain. Wheat grain prices are
+managed by government purchase prices (MSP) and stocks, so weather barely shows in them.
 
 ---
 

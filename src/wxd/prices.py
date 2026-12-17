@@ -192,6 +192,22 @@ def wfp_national(market_df: pd.DataFrame, zone_switch: str = "2023-08-01") -> pd
     return pd.concat([a, b], ignore_index=True).sort_values(["commodity", "date"]).reset_index(drop=True)
 
 
+# --------------------------------------------------------------------------- electricity demand
+GRID_INDIA_CSV = "https://robbieandrew.github.io/india/data/POSOCO_data.csv"
+GRID_COLS = {"NR: DemandMet": "nr_peak_mw", "NR: EnergyMet": "nr_energy_gwh", "NR: MaximumDemand": "nr_max_mw",
+             "India: DemandMet": "india_peak_mw", "India: EnergyMet": "india_energy_gwh",
+             "India: MaximumDemand": "india_max_mw"}
+
+
+def grid_india_daily(url: str | None = None) -> pd.DataFrame:
+    """Daily electricity demand from Grid-India (POSOCO) reports, parsed by Robbie Andrew (2013->).
+    Peak demand met (MW, evening peak), energy met (GWh/day), maximum demand (MW); Northern region + all-India."""
+    df = pd.read_csv(io.BytesIO(_get(url or GRID_INDIA_CSV, timeout=300)), low_memory=False)
+    df.index = pd.to_datetime(df.pop("yyyymmdd").astype(int).astype(str), format="%Y%m%d")
+    df.index.name = "date"
+    return df[list(GRID_COLS)].rename(columns=GRID_COLS).apply(pd.to_numeric, errors="coerce").dropna(how="all")
+
+
 # --------------------------------------------------------------------------- CEDA (Ashoka) loaders
 _ALIASES = {
     "date": ["date", "arrival_date", "price_date", "reported_date", "t"],

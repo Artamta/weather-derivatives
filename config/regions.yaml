@@ -71,6 +71,9 @@ points:
   wheat_meerut:     {lat: 28.9845, lon: 77.7064}
   wheat_indore:     {lat: 22.7196, lon: 75.8577}
   onion_nashik:     {lat: 19.9975, lon: 73.7898}   # Lasalgaon/Nashik onion belt
+  tomato_kolar:     {lat: 13.1360, lon: 78.1290}   # Kolar (Karnataka) tomato belt
+  tomato_madanapalle: {lat: 13.5503, lon: 78.5029} # Madanapalle (AP), largest tomato market
+  potato_agra:      {lat: 27.1767, lon: 78.0081}   # Agra (UP) potato belt
 point_buffer_m: 5000
 
 # Boxes for coarse forecast data (S2S/seasonal at 1-1.5 deg) - region means over these boxes.

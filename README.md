@@ -1,6 +1,6 @@
 # Weather shocks → commodity prices → weather derivatives across the forecast horizon
 
-**New here? Start with [STORY.md](STORY.md): the project in 8 simple pictures.**
+**New here? Start with [STORY.md](STORY.md): the project in simple pictures (events, contracts, correlations).**
 
 Thesis project (India + global). Three linked questions:
 
@@ -64,6 +64,9 @@ Google Earth Engine (noncommercial Cloud project) · Copernicus CDS (SEAS5, ERA5
   the season (early-March days rarely exceed 35 °C) but 0.40 CRPS skill 15 days in and 0.99 at 30 days in;
   a perfect 46-day (S2S) forecast is worth 0.46 two weeks before the season. ENSO weighting adds 0.04–0.10 for
   Delhi CDD and *hurts* the wheat call (−0.07). In both 2022 (wheat) and 2024 (Delhi) ENSO pointed the wrong way.
+* **Correlations (rank r, same season across years):** North India heat → electricity r = 0.64 (+3.3% demand per °C
+  above 35 °C); Nashik harvest rain → onion Sep→Dec price r = 0.52 (26 yrs; 0.46 without 2019); spring heat → tomato
+  r = 0.48 (13 yrs, n.s.); heat → wheat grain ~0 (MSP/stocks). Prices: WFP/HDX India retail (no key); power: Grid-India.
 * **Basis risk:** ERA5 shows ~70 mm on 26 Jul 2005 at Santacruz, where IMD recorded ~944 mm — station-settled
   rainfall contracts (RAINMUMBAI) need IMD data, not reanalysis.
 
