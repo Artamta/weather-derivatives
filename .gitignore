@@ -1,4 +1,8 @@
-data/
+# processed tables are committed (small, open-licensed; see DATA_SOURCES.md) - everything else under data/ is not
+data/*
+!data/processed/
+# Yahoo Finance data may not be redistributed: regenerate with notebooks/03_prices.py
+data/processed/prices/global_futures_daily.parquet
 *.nc
 *.nc4
 *.grib

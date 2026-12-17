@@ -35,6 +35,23 @@ figures/     paper figures (PNG)
 data/        processed/*.parquet only (git-ignored)
 ```
 
+## HPC / fresh machine setup
+```bash
+git clone https://github.com/Artamta/weather-derivatives.git
+cd weather-derivatives
+conda create -n wxd python=3.12 -y && conda activate wxd     # or: module load python; python -m venv .venv
+pip install -r requirements.txt                              # analysis (small)
+pip install -r requirements-colab.txt                        # + GEE, icechunk/zarr, IMD, CDS for big downloads
+python -m pytest -q tests                                    # 20 tests should pass
+# Yahoo futures are not stored in git (licence) - re-download (~1 MB):
+PYTHONPATH=src python -c "from wxd import prices, io; io.save(prices.yf_close(), 'global_futures_daily', 'prices')"
+cd notebooks && python 09_correlations.py                    # any notebook runs as a script; figures -> figures/
+```
+* `data/processed/` (small tables, see [DATA_SOURCES.md](DATA_SOURCES.md)) comes with the clone.
+* Set `WXD_DATA=/path/on/scratch` to write big intermediate files to HPC scratch instead of the repo.
+* Many HPCs block internet on compute nodes: run downloads (notebooks 01–03, 07 Part B) on a login/transfer node,
+  then submit analysis jobs (`sbatch`) that read only local files.
+
 ## Quick start
 ```bash
 pip install -r requirements.txt          # local: light deps only
